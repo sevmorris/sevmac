@@ -492,7 +492,7 @@
     </div>
     <div class="infobar-cell">
       <span class="lbl">TOOLS:</span>
-      <span class="val">mrk · Barkeep · Magic Backup Machine</span>
+      <span class="val">mrk · Dipstick · Magic Backup Machine</span>
     </div>
     <div class="infobar-cell">
       <span class="lbl">DAILY:</span>
@@ -522,10 +522,10 @@
   <a href="#mrk-commands">2.7 Command Reference</a>
   <a href="#mrk-status">2.8 Status &amp; Diagnostics</a>
   <a href="#mrk-troubleshooting">2.9 Troubleshooting</a>
-  <a class="section-head">Sect. 3 — Barkeep</a>
-  <a href="#barkeep-overview">3.1 Overview</a>
-  <a href="#barkeep-install">3.2 Installation</a>
-  <a href="#barkeep-usage">3.3 Interface &amp; Usage</a>
+  <a class="section-head">Sect. 3 — Dipstick Homebrew Window</a>
+  <a href="#homebrew-overview">3.1 Overview</a>
+  <a href="#homebrew-install">3.2 Opening It</a>
+  <a href="#homebrew-usage">3.3 Interface &amp; Usage</a>
   <a class="section-head">Sect. 4 — Magic Backup Machine</a>
   <a href="#mbm-overview">4.1 Magic Backup Machine</a>
 </nav>
@@ -553,9 +553,9 @@
             <td><a href="https://github.com/sevmorris/mrk">sevmorris/mrk</a></td>
           </tr>
           <tr>
-            <td>Barkeep</td>
-            <td>Native macOS application to browse and manage the Brewfile, view package details, and run Homebrew commands.</td>
-            <td><a href="https://github.com/sevmorris/Barkeep">sevmorris/Barkeep</a></td>
+            <td>Dipstick</td>
+            <td>Native macOS menu bar application for mrk. It shows the mrk-status dashboard, mrk Settings over the lists in <code>config/</code>, and the Homebrew window, which browses and manages the Brewfile and runs Homebrew commands. The Homebrew window replaced Barkeep, which is retired.</td>
+            <td><a href="https://github.com/sevmorris/Dipstick">sevmorris/Dipstick</a></td>
           </tr>
           <tr>
             <td>Magic Backup Machine</td>
@@ -566,7 +566,7 @@
       </table>
       </div>
 
-      <p><strong>How the tools work together:</strong> The mrk tool installs a new system from the beginning. It manages packages, dotfiles, the shell, and application configurations. Barkeep is the graphical user interface for Brewfile management. The Magic Backup Machine protects application settings and presets that mrk does not manage (for example, Logic Pro projects, Audio Unit presets, and browser profiles).</p>
+      <p><strong>How the tools work together:</strong> The mrk tool installs a new system from the beginning. It manages packages, dotfiles, the shell, and application configurations. The Homebrew window of Dipstick is the graphical user interface for Brewfile management. The Magic Backup Machine protects application settings and presets that mrk does not manage (for example, Logic Pro projects, Audio Unit presets, and browser profiles).</p>
 
       <div class="table-scroll">
 <table class="ref-table" style="margin-top: 1rem;">
@@ -575,7 +575,7 @@
         <tbody>
           <tr><td>sevmorris/mrk</td><td><code>~/mrk</code></td><td>Public</td></tr>
           <tr><td>sevmorris/mrk-prefs</td><td><code>~/.mrk/preferences/</code></td><td>Private</td></tr>
-          <tr><td>sevmorris/Barkeep</td><td><code>~/Projects/Barkeep/</code></td><td>Public</td></tr>
+          <tr><td>sevmorris/Dipstick</td><td><code>~/Projects/Dipstick/</code></td><td>Public</td></tr>
           <tr><td>sevmorris/magic-backup-machine</td><td><code>~/Projects/Magic Backup Machine/</code></td><td>Private</td></tr>
         </tbody>
       </table>
@@ -1076,7 +1076,7 @@ git push</code></pre>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#dock-setup">dock-setup</a></td><td>Replace the Dock contents with the apps in <code>config/dock.txt</code>. <code>--check</code> compares the Dock with the file and changes nothing.</td></tr>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#default-apps">default-apps</a></td><td>Show which app opens each file type and URL scheme, against <code>config/default-apps.tsv</code>. <code>--apply</code> sets them, and <code>--snapshot</code> records a type that you gave to an app by hand. Dipstick 0.15 and later show the same list in mrk Settings, in the Default Apps pane.</td></tr>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#defaults-watch">defaults-watch</a></td><td>Name the preference key a change in System Settings writes, and say what <code>config/defaults.tsv</code> needs to keep it. It changes nothing.</td></tr>
-          <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#mrk-contract">mrk-contract</a></td><td>Show, as JSON, the options of each mrk script that Dipstick and Barkeep run, the words of its <code>--check</code> lines, and the Make targets that need a terminal. An app reads it before it gives a script an option. Dipstick 0.6 to 0.9 also read it to find the fixes that they must run in Terminal; from 0.10, Dipstick runs every command in its own console, and nothing opens Terminal. It changes nothing.</td></tr>
+          <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#mrk-contract">mrk-contract</a></td><td>Show, as JSON, the options of each mrk script that Dipstick runs, the words of its <code>--check</code> lines, and the Make targets that need a terminal. An app reads it before it gives a script an option. Dipstick 0.6 to 0.9 also read it to find the fixes that they must run in Terminal; from 0.10, Dipstick runs every command in its own console, and nothing opens Terminal. It changes nothing.</td></tr>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#decloud">decloud</a></td><td>Run git against the private Cloud overlay for DoublEnder.</td></tr>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#nuke-mrk">nuke-mrk</a></td><td>Delete all the mrk files, so that you can install mrk again. It does not uninstall the Homebrew packages. It stops first if <code>~/mrk</code> or <code>~/.mrk/preferences</code> holds work that exists only on this machine. It offers the defaults, hardening and services rollbacks, asks separately before deleting the preferences of the apps post-install imported, and keeps all three when you decline.</td></tr>
           <tr><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#clear-app-caches">clear-app-caches</a></td><td>Clear the cache directories of the usual applications. A LaunchAgent runs it each day at 03:00 and at load.</td></tr>
@@ -1179,78 +1179,78 @@ git push</code></pre>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <section id="barkeep-overview">
+    <section id="homebrew-overview">
       <div class="section-heading">
         <span class="section-num">3.1</span>
-        <h2>Barkeep — Overview</h2>
-        <span class="section-sub">homebrew manager</span>
+        <h2>Dipstick Homebrew Window — Overview</h2>
+        <span class="section-sub">brewfile manager</span>
       </div>
 
-      <p>The <strong>Barkeep</strong> application is a native macOS application. It visually manages your Homebrew Brewfile. It works with mrk and defaults to <code>~/mrk/Brewfile</code>. But, it can work with any Brewfile.</p>
+      <p>The <strong>Homebrew window</strong> of Dipstick shows the Brewfile of mrk, <code>~/mrk/Brewfile</code>, and what Homebrew has installed that the Brewfile does not have. Dipstick 0.17 and later have it. Dipstick is the menu bar app of mrk: it shows the panels of <code>mrk-status</code> (Section&nbsp;2.8).</p>
 
-      <p>The application has a three-pane interface. You can browse entries, view package details (such as man pages, tldr examples, and reverse dependencies), and run Homebrew commands. You do not need to use the terminal.</p>
+      <p>The window replaced Barkeep, which was an application of its own. Barkeep is retired (2026-12-06). The window shows only the Brewfile of the mrk checkout, and only on a Mac with Apple silicon. For a different Brewfile, or on an Intel Mac, keep Barkeep 1.19.3, the last Barkeep.</p>
 
       <div class="table-scroll">
 <table class="ref-table">
-        <caption>Table 3.1-1. Barkeep Feature Overview</caption>
+        <caption>Table 3.1-1. Homebrew Window Feature Overview</caption>
         <thead><tr><th>Feature</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td>Brewfile view</td><td>Packages are in groups by section with an inline search. Select an entry to see its description, version, dependencies, examples, man page, and other data.</td></tr>
-          <tr><td>Console</td><td>The console shows streaming <code>brew</code> command output. The application clears the console at the start of each command.</td></tr>
-          <tr><td>Actions</td><td>You can install, uninstall, reinstall, upgrade, tap, untap, add to the Brewfile, or remove from the Brewfile. You can select multiple items for a batch upgrade, uninstall, and adopt.</td></tr>
-          <tr><td>Installed view</td><td>A sidebar tab shows all installed <code>brew</code> packages. This includes packages that the Brewfile does not track. The toolbar shows untracked and outdated package counts.</td></tr>
-          <tr><td>Bundle actions</td><td>The toolbar stack menu and the Bundle menu have these actions: Install Missing (⌘I, runs <code>brew bundle install</code>), Add Untracked to Brewfile, Cleanup Untracked, and Scan for Migratable Apps.</td></tr>
-          <tr><td>Auto-reload</td><td>The application watches the Brewfile. It reloads automatically when the file changes on the disk.</td></tr>
-          <tr><td>Updates &amp; help</td><td>An update checker runs at launch. You can also select Barkeep → Check for Updates. Press ⌘? to open a Help window.</td></tr>
-          <tr><td>Brewfile picker</td><td>The default is <code>~/mrk/Brewfile</code>. You can change it with the toolbar folder button or File → Choose Brewfile (⌘O).</td></tr>
+          <tr><td>Brewfile view</td><td>Packages are in groups by section with an inline search. Select an entry to see its description, version, dependencies, examples, man page, and other data. The inspector on the right holds the actions.</td></tr>
+          <tr><td>Untracked list</td><td>The packages you installed that the Brewfile does not have, and the Brewfile entries whose packages are not installed. The list comes from <code>sync</code>.</td></tr>
+          <tr><td>Actions</td><td>You can install, uninstall, reinstall, upgrade, tap, untap, add to the Brewfile, adopt, ignore, or remove from the Brewfile.</td></tr>
+          <tr><td>Console</td><td>Each <code>brew</code> command runs in the console of Dipstick, where a cask can ask for your password. The window waits while the console runs, and reads the Brewfile again when the command stops.</td></tr>
+          <tr><td>Commit and Push</td><td>A toolbar setting. When it is on, each add and each prune goes to GitHub as one commit. See Section&nbsp;3.3.2.</td></tr>
+          <tr><td>Auto-reload</td><td>The window watches the Brewfile. It reloads automatically when the file changes on the disk.</td></tr>
         </tbody>
       </table>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <section id="barkeep-install">
+    <section id="homebrew-install">
       <div class="section-heading">
         <span class="section-num">3.2</span>
-        <h2>Barkeep — Installation</h2>
-        <span class="section-sub">download and first launch</span>
+        <h2>Dipstick Homebrew Window — Opening It</h2>
+        <span class="section-sub">install and open</span>
       </div>
 
       <div class="proc">
         <div class="proc-header">
           <span class="proc-num">3.2.1</span>
-          <h3>Automatic Install (via mrk)</h3>
+          <h3>Install Dipstick (via mrk)</h3>
         </div>
         <div class="proc-body">
-          <p class="desc">The <code>make post-install</code> command automatically downloads and installs Barkeep from the latest GitHub release, after it checks that the app is signed by the expected Developer ID and notarized. The system skips this step if <code>/Applications/Barkeep.app</code> already exists.</p>
-          <p>Remove the application first to force a reinstall:</p>
-          <pre><code>rm -rf /Applications/Barkeep.app
-make post-install</code></pre>
+          <p class="desc">The <code>make post-install</code> command downloads and installs Dipstick from its latest GitHub release, after it checks that the app is signed by the expected Developer ID and notarized. It skips the app if <code>/Applications/Dipstick.app</code> already exists. Dipstick updates itself after that. To get the Homebrew window, update Dipstick to 0.17 or later: open the menu bar window and select <strong>Check for Updates…</strong>.</p>
+          <p>Phase&nbsp;3 no longer installs Barkeep, and does not delete a copy that is already installed. When you do not need Barkeep 1.19.3, delete it:</p>
+          <pre><code>rm -rf /Applications/Barkeep.app</code></pre>
         </div>
       </div>
 
       <div class="proc">
         <div class="proc-header">
           <span class="proc-num">3.2.2</span>
-          <h3>Manual Install</h3>
+          <h3>Open the Window</h3>
         </div>
         <div class="proc-body">
-          <p class="desc">Download the DMG from the GitHub releases page. Drag it to Applications.</p>
-          <p>Download: <a href="https://github.com/sevmorris/Barkeep/releases/latest">github.com/sevmorris/Barkeep/releases/latest</a></p>
-          <p>Barkeep is signed with a Developer ID and notarized, so it opens at first launch with no extra step.</p>
+          <ul>
+            <li>Click <strong>Homebrew…</strong> at the bottom of the Dipstick menu bar window.</li>
+            <li>Or, while a Dipstick window is open, press ⇧⌘B (Dipstick → Homebrew…).</li>
+            <li>Or click the <strong>Homebrew…</strong> button of the fix for a package that the Brewfile does not have. The window opens at the Untracked list.</li>
+          </ul>
+          <p>The window needs <code>scripts/sync</code>, <code>scripts/check-picker-desc</code> and <code>tools/picker/descriptions.tsv</code> in the checkout. If they are not there, the window tells you to run <code>make pull</code>.</p>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <section id="barkeep-usage">
+    <section id="homebrew-usage">
       <div class="section-heading">
         <span class="section-num">3.3</span>
-        <h2>Barkeep — Interface &amp; Usage</h2>
-        <span class="section-sub">three-pane layout</span>
+        <h2>Dipstick Homebrew Window — Interface &amp; Usage</h2>
+        <span class="section-sub">mrk decides each change</span>
       </div>
 
-      <p>The interface has a three-column layout. The left column lists Brewfile entries in groups by section. Select an entry to show its details in the center column. The right column is the console. It shows streaming output from your <code>brew</code> commands.</p>
+      <p>The left column lists the Brewfile entries in groups by section, and the Untracked list. Select an entry to show its details. The inspector on the right holds the actions. mrk's own scripts make each change to the Brewfile, with the checks that <code>sync</code> does on the command line.</p>
 
       <div class="proc">
         <div class="proc-header">
@@ -1258,53 +1258,34 @@ make post-install</code></pre>
           <h3>Package Actions</h3>
         </div>
         <div class="proc-body">
-          <p class="desc">Select a package in the left column to see its full details and available actions.</p>
           <ul>
-            <li><strong>Install / Reinstall</strong> — This action runs the matching <code>brew</code> command.</li>
-            <li><strong>Uninstall</strong> — This action runs <code>brew uninstall</code>. From Barkeep 1.13.0 it first asks whether to remove the package's Brewfile entry too, for one package or a selection. Remove the entry when the package should be gone for good, and keep it when a later <code>brew bundle</code> should install the package again. The entry goes only if the uninstall succeeds. Barkeep 1.12.5 and earlier always keep the entry, so remove it with <strong>Remove from Brewfile</strong> as well.</li>
-            <li><strong>Upgrade</strong> — This action runs <code>brew upgrade &lt;package&gt;</code>. The application shows this option when the package is outdated.</li>
-            <li><strong>Tap / Untap</strong> — This action is for tap entries.</li>
-            <li><strong>Adopt</strong> — This action adds an installed package to the Brewfile if it is not already tracked.</li>
-            <li><strong>Remove from Brewfile</strong> — This action removes the entry from the Brewfile. It does not uninstall the package.</li>
-            <li><strong>Multi-select</strong> — Select multiple packages for a batch upgrade, uninstall, or add-to-Brewfile.</li>
+            <li><strong>Untracked</strong> — The list is the one that <code>sync</code> offers: the packages you installed that the Brewfile does not have, without the names in <code>~/.mrk/sync-ignore</code>, and the entries whose packages are not installed. It is the same list that the mrk-status Unrecorded panel and the Dipstick menu bar count.</li>
+            <li><strong>Add to Brewfile / Adopt</strong> — <code>sync</code> adds the package. A cask goes under the <code>## Casks -</code> section of its app's category, and the window shows that section before you add it. A formula goes in the section you select, because <code>sync</code> does not guess the section of a formula. Each entry goes in name order, with its picker description.</li>
+            <li><strong>Ignore</strong> — <code>sync</code> adds the name to <code>~/.mrk/sync-ignore</code>, so neither <code>sync</code> nor the window offers it again.</li>
+            <li><strong>Remove from Brewfile</strong> — For a package that is not installed, <code>sync</code> deletes the entry and its picker description, as <code>sync --prune</code> does. For a package that is installed, the window asks what to do with it: uninstall it, keep the app outside Homebrew, or leave it installed.</li>
+            <li><strong>Install / Reinstall / Upgrade / Uninstall / Tap / Untap</strong> — Each runs the matching <code>brew</code> command in the console. <strong>Upgrade</strong> shows when the package is outdated.</li>
+            <li><strong>Other edits</strong> — The window makes some edits to the Brewfile itself: it moves an entry, renames or deletes a section, and removes an installed package. After each one it runs <code>check-picker-desc --fix</code>, so no picker description is missing or left behind.</li>
           </ul>
-          <p>The console output streams in real time in the right column.</p>
+          <p>For the options the window passes and what <code>sync</code> refuses, see <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#sync">BIN-1 §2.8 — sync</a> and <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#check-picker-desc">BIN-1 §2.22 — check-picker-desc</a>.</p>
           <div class="callout">
-            <span class="callout-label">Note — Barkeep and the mrk-picker Descriptions</span>
-            <div class="callout-body">mrk keeps a description of every Brewfile package for its package picker, and CI fails when one is missing or left behind. Outside mrk mode (Section&nbsp;3.3.3), and in Barkeep 1.14.0 and earlier, Barkeep's Add, Adopt and Remove change the Brewfile only. When you commit <code>~/mrk</code> with <code>mrk-push</code> or <code>pushall</code>, they first write each missing description from Homebrew and delete each orphaned one — see <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#check-picker-desc">BIN-1 §2.22 — check-picker-desc</a>. A package Homebrew has no description for is named, and you write that one in <code>tools/picker/descriptions.tsv</code>: one line, with the name, a tab and the description, in name order. From 1.13.0 a cask Barkeep adds gets <code>greedy: true</code>, because most of the Brewfile's casks carry it. Barkeep 1.12.5 and earlier add a bare line. A line added under a new section, such as <code># Adopted</code>, sits outside the <code>## Casks -</code> categories; move it to its category when you tidy the Brewfile.</div>
+            <span class="callout-label">Note — Hand Edits and the mrk-picker Descriptions</span>
+            <div class="callout-body">mrk keeps a description of every Brewfile package for its package picker, and CI fails when one is missing or left behind. An edit by hand changes the Brewfile only, and so did Barkeep 1.14.0 and earlier. When you commit <code>~/mrk</code> with <code>mrk-push</code> or <code>pushall</code>, they first write each missing description from Homebrew and delete each orphaned one. A package Homebrew has no description for is named, and you write that one in <code>tools/picker/descriptions.tsv</code>: one line, with the name, a tab and the description, in name order.</div>
           </div>
         </div>
       </div>
 
-      <div class="proc">
+      <div class="proc" id="homebrew-commits">
         <div class="proc-header">
           <span class="proc-num">3.3.2</span>
-          <h3>Changing the Brewfile</h3>
+          <h3>Commits</h3>
         </div>
         <div class="proc-body">
-          <p class="desc">The Barkeep application does not have a Settings window. You choose the Brewfile directly.</p>
+          <p class="desc"><strong>Commit and Push</strong>, in the toolbar, is on at first. The first time, it takes the value that Barkeep had.</p>
           <ul>
-            <li><strong>Brewfile path</strong> — The default is <code>~/mrk/Brewfile</code>. Change the path with the folder button in the toolbar, or select File → Choose Brewfile (⌘O).</li>
+            <li><strong>On</strong> — Each add and each prune runs <code>sync --push</code> in the console, so you see what it commits. <code>sync</code> commits the Brewfile and the picker descriptions, and pushes that commit to GitHub. When an earlier commit is not pushed, or the push fails, <code>sync</code> keeps the commit and the console says why. Then push with <code>mrk-push</code>.</li>
+            <li><strong>Off</strong> — The window commits nothing.</li>
           </ul>
-        </div>
-      </div>
-
-      <div class="proc" id="barkeep-mrk-mode">
-        <div class="proc-header">
-          <span class="proc-num">3.3.3</span>
-          <h3>mrk Mode</h3>
-        </div>
-        <div class="proc-body">
-          <p class="desc">From Barkeep 1.15.0, Barkeep uses mrk's own scripts when the Brewfile it opens is in an mrk checkout: <code>scripts/sync</code>, <code>scripts/check-picker-desc</code> and <code>tools/picker/descriptions.tsv</code> are beside it, as in <code>~/mrk</code>. mrk then decides each change, with the checks that <code>sync</code> does on the command line. Any other Brewfile works as before.</p>
-          <ul>
-            <li><strong>Untracked</strong> — The list is the one that <code>sync</code> offers: the packages you installed that the Brewfile does not have, without the names in <code>~/.mrk/sync-ignore</code>. It is the same list that the mrk-status Unrecorded panel and Dipstick count. From Barkeep 1.17.0, the link <code>barkeep://untracked</code> opens this list, and Dipstick 0.7's fix for a package the Brewfile does not have opens it.</li>
-            <li><strong>Add to Brewfile / Adopt</strong> — <code>sync</code> adds the package. A cask goes under the <code>## Casks -</code> section of its app's category, and Barkeep shows that section before you add it. A formula goes in the section you select, because <code>sync</code> does not guess the section of a formula. Each entry goes in name order, with its picker description.</li>
-            <li><strong>Ignore</strong> — <code>sync</code> adds the name to <code>~/.mrk/sync-ignore</code>, so neither <code>sync</code> nor Barkeep offers it again.</li>
-            <li><strong>Not installed</strong> — The Brewfile entries of the packages that are not installed. <strong>Remove</strong> deletes the entry and its picker description, as <code>sync --prune</code> does.</li>
-            <li><strong>Other edits</strong> — After a move, a section rename or delete, or a Remove from Brewfile, Barkeep runs <code>check-picker-desc --fix</code>, so no picker description is missing or left behind.</li>
-            <li><strong>Commits</strong> — From Barkeep 1.16.0, <strong>Commit and Push Brewfile Changes</strong> in the File menu is on at first. With it, an add and a prune run <code>sync --push</code>, which commits the Brewfile and the picker descriptions and pushes that commit to GitHub. When an earlier commit is not pushed, or the push fails, <code>sync</code> keeps the commit and the console says why. Barkeep does not commit its other edits, and earlier versions commit nothing: commit <code>~/mrk</code> with <code>mrk-push</code> or <code>pushall</code>.</li>
-          </ul>
-          <p>Barkeep runs each mrk script with the environment of a new Terminal window, and the console shows its output. For the options Barkeep passes and what <code>sync</code> refuses, see <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#sync">BIN-1 §2.8 — sync</a>.</p>
+          <p>The window does not commit its other edits. Commit <code>~/mrk</code> with <code>mrk-push</code> or <code>pushall</code>.</p>
         </div>
       </div>
     </section>

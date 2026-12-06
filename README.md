@@ -6,7 +6,7 @@ A hand-written guide to how my Macs are set up and run, published at
 - **[SMAC-1 — Personal Mac Management Guide](https://sevmorris.github.io/sevmac/)**
   (`docs/index.html`) is the full reference: new-machine setup, the Brewfile and
   preferences workflows, the migration checklist, and troubleshooting. It also
-  covers Barkeep and Magic Backup Machine.
+  covers Dipstick's Homebrew window and Magic Backup Machine.
 - **[SMAC-2 — My Daily Mac Operations](https://sevmorris.github.io/sevmac/daily.html)**
   (`docs/daily.html`) is the day-to-day command card.
 

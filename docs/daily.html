@@ -493,9 +493,9 @@
             <td>Removes the Brewfile entry for the package, and its mrk-picker description.</td>
           </tr>
           <tr>
-            <td>You added or removed a package in Barkeep.</td>
-            <td>Nothing, with Barkeep 1.16.0 or later and <strong>Commit and Push Brewfile Changes</strong> on, which it is at first. Otherwise, and for Barkeep's other edits, <code>mrk-push "message"</code>.</td>
-            <td>Barkeep 1.16.0 runs <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#sync"><code>sync --push</code></a> for an add or a prune, which commits and pushes it. <code>mrk-push</code> commits the Brewfile with the package's mrk-picker description, which Barkeep's own edits do not write. mrk-push runs <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#check-picker-desc"><code>check-picker-desc --fix</code></a> before it commits, and <code>pushall</code> does the same for <code>~/mrk</code>.</td>
+            <td>You added or removed a package in the Homebrew window of Dipstick.</td>
+            <td>Nothing, with <strong>Commit and Push</strong> on, which it is at first. Otherwise, and for the window's other edits, <code>mrk-push "message"</code>.</td>
+            <td>The Homebrew window runs <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#sync"><code>sync --push</code></a> in the console for an add or a prune, which commits and pushes it. <code>mrk-push</code> commits the Brewfile with the package's mrk-picker description, which a hand edit does not write. mrk-push runs <a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#check-picker-desc"><code>check-picker-desc --fix</code></a> before it commits, and <code>pushall</code> does the same for <code>~/mrk</code>.</td>
           </tr>
           <tr>
             <td>You changed a file in <code>~/mrk</code>.</td>
@@ -683,7 +683,7 @@ exec zsh</code></pre>
           <tr><td>Tidy the project repositories</td><td><a href="https://sevmorris.github.io/mrk/bin/mrk-usage.html#tidy-projects">BIN-1 §2.39 — tidy-projects</a></td></tr>
           <tr><td>Understand the dashboard checks</td><td><a href="index.html#mrk-status">Section 2.8 — Status &amp; Diagnostics</a></td></tr>
           <tr><td>Correct a known problem</td><td><a href="index.html#mrk-troubleshooting">Section 2.9 — Troubleshooting</a></td></tr>
-          <tr><td>Manage the Brewfile in a window</td><td><a href="index.html#barkeep-usage">Section 3.3 — Barkeep Interface &amp; Usage</a></td></tr>
+          <tr><td>Manage the Brewfile in a window</td><td><a href="index.html#homebrew-usage">Section 3.3 — Dipstick Homebrew Window Interface &amp; Usage</a></td></tr>
           <tr><td>Back up or restore the presets</td><td><a href="index.html#mbm-overview">Section 4.1 — Magic Backup Machine</a></td></tr>
         </tbody>
       </table>
